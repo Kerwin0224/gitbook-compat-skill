@@ -44,6 +44,31 @@ The free plan syncs exactly one branch — `master`. Versions are managed with t
 - **`master`**: the live pointer — the branch GitBook syncs. Moves by `git reset --hard <version-branch>` + `git push -f origin master`. Never receives a direct content commit; its history is expendable because every commit it points at lives on some version branch. `master` and a version branch commonly point at the same commit — that is the normal steady state, not a conflict.
 - **Publish tag** (`v2.0`): an immutable snapshot of a published state, created at publish time (`git tag -a v2.0 <version-branch>`). An audit trail for rollback reference, not a working line — unlike a branch, a tag cannot be edited, so it can't "keep optimizing a version" (that's what the branch is for).
 
+### Naming paradigm
+
+The two granularities are not a mismatch — they are a division of labor: a branch marks a version _line_ (coarse), a tag marks a _publish point on that line_ (fine).
+
+- **Version branch**: `vN` — `v1`, `v2`, `v3`. Coarse: the version line, continuously optimized.
+- **Publish tag**: `vN.M` — `v1.0`, `v2.0`, `v2.1`. Fine: a specific publish snapshot. `N` aligns with the version branch (`v2` → `v2.0`, `v2.1`…); `M` starts at 0 and increments per re-publish on the same branch.
+- **`master`**: not numbered. The free plan forces this name; it is the pointer, not a version.
+
+Never suffix a tag with `-final`, `-last`, or similar — a tag is a publish snapshot, not a termination, and `-final` falsely implies the version line is dead (it isn't; the branch lives on). `v1.0`, not `v1-final`.
+
+## Facade vs content
+
+A GitBook-synced repo serves two audiences, and every file belongs to exactly one of two classes — never both:
+
+- **Content** — files under `.gitbook.yaml`'s `root` that GitBook publishes. Governed by `structure.readme` (the landing page) and `structure.summary`, enumerated by SUMMARY.md. This is what GitBook readers see; this is what the `audit` branch inspects.
+- **Facade** — everything else: LICENSE, `.github/` (repo-level README, issue/PR templates, workflows), CI configs, repo-level docs that are NOT the GitBook landing page. This is what GitHub visitors see; GitBook does not publish it.
+
+Rules:
+
+- A file is facade or content, never both. The repo-level dressing (LICENSE, repo description) is facade; the GitBook landing page is content.
+- Facade sits outside `root`. When `root: ./` (repo root IS root — the common case), put the repo-level README at `.github/README.md`: GitHub renders it as the repo front page, GitBook ignores `.github/`. LICENSE goes at repo root (also outside `root`'s published tree in practice — GitBook does not list it in nav).
+- The one `README.md` at/under `root` is the GitBook landing page (`structure.readme`). Do not add a second `README.md` at `root` to "describe the repo" — GitBook resolves `structure.readme` to it and it overwrites the live homepage.
+- Facade is repo-level: mirror it across every version branch (`v1`, `v2`, `v3`), else switching the live version drops it from GitHub. Commit facade changes to a version branch and cherry-pick to the others.
+- The `audit` branch inspects content only. A facade file absent from SUMMARY.md is correct, not a trap. A facade file that appears as an "unlisted content" trap has drifted under `root` — move it out.
+
 Switching the live version is a pointer move, not a content edit:
 
 ```bash
