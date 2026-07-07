@@ -89,6 +89,7 @@ The **门面** is what GitHub shows that GitBook does not. Apply it when adding 
 - macOS/Windows are case-insensitive locally — a `TKE/` vs `tke/` case mismatch passes the audit and 404s on publish (GitBook's servers are case-sensitive). Verify paths with `git ls-files`. **Keep `core.ignorecase` at its default `true`.** Setting it `false` on a case-insensitive filesystem (macOS APFS, Windows) produces phantom untracked entries (`?? tke/` when the tracked path is `TKE/`) and checkout friction between case-differing version branches — verified by experiment. The fix for a case-mismatched repo is not to flip the flag, but to rename the files so the tracked case matches what you want, on a case-sensitive view (`git ls-files`).
 - The "content file not in SUMMARY.md" trap fires only when SUMMARY.md exists. Absent → GitBook auto-infers; skip that trap. And it fires only for content under `root`, never for facade.
 - A URL with `%20` passes; a literal space or raw non-ASCII char fails.
+- A cross-file Chinese anchor (`[..](file.md#中文)`) that fails to jump in VS Code preview is **not** a broken link — the source is correct, GitBook/honkit render it fine. VS Code's `markdown-it` percent-encodes the fragment but leaves the heading id raw, a known VS Code bug (vscode #79453, #98825). See [`RULES.md` § Slug](RULES.md) before "fixing" it.
 
 ## Rules
 

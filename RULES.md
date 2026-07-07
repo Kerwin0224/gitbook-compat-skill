@@ -36,6 +36,12 @@ The disclosed reference for [`gitbook-compat`](SKILL.md). These are the canonica
 - GitBook-specific: `{% content-ref url="./" %} text {% endcontent-ref %}` for rich page-link blocks (optional).
 - Broken links in content pages are flagged by GitBook's change-request UI (a broken-link icon in the space header).
 
+### Slug — heading anchor vs reader
+
+GitBook/honkit generate heading `id` with `github-slugger`: lowercase, strip non-`[\w一-鿿\- ]`, spaces→`-`, no `--` merge. Pure-Chinese `## 准备工作` → `id="准备工作"`. A source link `[..](file.md#准备工作)` is **source-correct** and jumps in GitBook.com / honkit (verified: rendered `<a href="file.html#准备工作">` matches `id="准备工作"`).
+
+**Reader-side divergence (not a publish failure)**: VS Code's markdown preview uses `markdown-it`, which percent-encodes the href fragment (`href="file.md#%E5%87%86..."`) while leaving the heading `id` in raw Chinese (`准备工作`). VS Code's preview webview fails to match the encoded fragment against the raw-Chinese id for **cross-file** links — a known bug (vscode #79453, #98825). Same-file Chinese anchors (`#准备工作`) are unaffected; only `[..](other.md#中文)` breaks. Workarounds: view in GitBook.com/honkit; add an HTML `<h2 id="ascii-anchor">` and link that; or install Markdown Preview Enhanced. Do not "fix" the source link — it is correct.
+
 ## Version management (free-plan Git Sync)
 
 The free plan syncs exactly one branch — `master`. Versions are managed with three git objects, each with a fixed role:
