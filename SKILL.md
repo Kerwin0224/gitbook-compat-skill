@@ -1,6 +1,6 @@
 ---
 name: gitbook-compat
-description: Use when the user mentions GitBook 版本切换/发布/回滚, 切到 v1/v2/v3 上线, 继续优化某个版本, GitBook 兼容/审计, 修复断链, SUMMARY 或 .gitbook.yaml 校验, 开源/补 LICENSE/仓库门面 README. Free-plan GitBook syncs one branch — master — so live-version switching is a pointer move, repo facade stays apart from GitBook content, and publish ships loud not silent.
+description: Use when the user wants to publish, switch, or rollback a free-plan GitBook version (move the master 指针 between v1/v2/v3), audit GitBook content so 静默 failures ship loud, or keep repo 门面 (LICENSE/.github) apart from published content.
 tags:
   - gitbook
   - documentation
@@ -11,11 +11,7 @@ tags:
 
 A free-plan GitBook space syncs exactly one branch: **`master`**. That single constraint is the whole design.
 
-Three **leading words** carry the skill — each is a pretrained concept the agent thinks with, not a sentence to restate:
-
-- **指针 (pointer)** — `master` is a _pointer_, not a version. The version branches (`v1`, `v2`, `v3`…) hold the content; `master` only points at whichever one ships now. Switching the live site moves the _pointer_ — it never touches the branches. A version branch is never destroyed, never force-pushed, only ever added to.
-- **门面 (facade)** — a repo serves two audiences. GitHub visitors see the _facade_ (LICENSE, repo README, `.github/`); GitBook readers see only the synced _content_ under `root`. The _facade_ is repo-level: it lives across every version branch, never inside `root`, never listed in SUMMARY.md. Keep _facade_ and content apart — a file is one or the other, never both.
-- **静默 (silent)** — GitBook's signature failure is _silent_: a broken config, an unlisted file, a bad link, and the content simply vanishes from the published site — no error, no warning. The audit's only job is to turn every _silent_ failure into a loud, fixable signal before publish.
+Three **leading words** carry the skill — **指针 (pointer)**, **门面 (facade)**, **静默 (silent)** — each a pretrained concept the agent thinks with, not a sentence to restate. Their full definitions live in [`GLOSSARY.md`](GLOSSARY.md); load it once when the wording of a pointer below needs the whole concept.
 
 ## Branches
 

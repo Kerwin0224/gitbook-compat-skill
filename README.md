@@ -73,6 +73,7 @@ Build on a version branch → audit → tag the publish point → move the point
 ## Files
 
 - [`SKILL.md`](SKILL.md) — the skill body: triggers, the three branches, pitfalls.
+- [`GLOSSARY.md`](GLOSSARY.md) — disclosed reference: the full definitions of the three leading words (指针 / 门面 / 静默).
 - [`RULES.md`](RULES.md) — disclosed reference: the canonical GitBook spec the audit enforces, plus the version-management model.
 
 ## License
